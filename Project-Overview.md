@@ -1,0 +1,64 @@
+# Overview
+The goal of this project is to demonstrate the end-to-end workflow required to interface Linux to Programmable Logic on an SoC, and serve as a basis for a more complex implementation. The endpoint for this project is a compiled Linux image running on hardware connected to a seven-segment display that counts up at 1Hz upon booting.
+
+The diagram below shows the entire chain of software/hardware interaction to be integrated:
+
+![FinalProjectDiagram](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU/blob/master/ECEN5713_FinalProject_Diagram.png)
+
+The project sprints will be based around burning down the areas of this diagram with the highest risk of preventing having something to demo. For Sprint 1, this includes the Linux running on hardware (in general), as well as getting set up with all the various tools. Sprint 2 will focus on proving the link from Programmable Logic to Hardware and developing the link from Linux to Programmable Logic. Sprint 3 will involve buttoning up implementation details (PL to translate from clock counts to digit segments), as well as leaving some room for things to go wrong.
+
+# Target Build System
+As a result of the hardware platform described below, I will be using PetaLinux, a Xilinx proprietary wrapper around Yocto. While it is technically possible to run raw Yocto, this is generally more burdensome and not the focus of the the project. This may be fruitful as future work for others.
+Other tools will be needed to implement portions of the project, including:
+1. Vivado will be needed for PL compilation
+2. Vitis will be needed for generating bootloader/power management firmware as well as the boot image. 
+
+With the hardware platform selected, all tools have free licenses (but they do take up ~150 GB of disk space, even before attempting to build the linux image).
+
+# Hardware Platform
+The chosen hardware platform is a [Xilinx KV260 Development Kit](https://www.amd.com/en/products/system-on-modules/kria/k26/kv260-vision-starter-kit.html). This is one of two first party development kits (the other being the KR260) made by Xilinx for their [K26 SoM](https://www.amd.com/en/products/system-on-modules/kria/k26.html), which includes a Zynq Ultrascale+ SoC (Quad Core Cortex-A53 Processor, PL Fabric, etc) as well as DDR4 RAM, Oscillators, Power Sequencing, among other commonly implemented hardware. The SoM mounts to a carrier card, with various peripherals (USB, HDMI, Ethernet, etc). I will be using the PMOD interface, connected to these two breakout boards to simplify development:
+1. [LED breakout board](https://digilent.com/shop/pmod-8ld-eight-high-brightness-leds/?srsltid=AfmBOopAwz98I-uyXVPhj6y_KwAvRTl-KikybocI9d_qKVBFjzmEicA0)
+2. [Seven Segment Breakout Board](https://1bitsquared.com/products/pmod-7-segment-display?srsltid=AfmBOoo9EIr0gGeRbUyn3gphhUtETOYhBoO8t_TR0ez43wvleBpc10dW)
+
+Relevant Documentation is listed below:
+
+[Kria SOM GitHub.io documentation](https://xilinx.github.io/kria-apps-docs)
+
+Kria KV260 Vision AI Starter Kit User Guide ([UG1089](https://docs.xilinx.com/access/sources/dita/map?url=ug1089-kv260-starter-kit&ft:locale=en-US))
+
+Kria KV260 Vision AI Starter Kit Data Sheet ([DS986](https://docs.amd.com/go/en-US/ds986-kv260-starter-kit))
+
+Kria K26 SOM Data Sheet ([DS987](https://docs.amd.com/go/en-US/ds987-k26-som))
+
+Vitis Model Composer User Guide ([UG1483](https://docs.amd.com/access/sources/dita/map?isLatest=true&url=ug1483-model-composer-sys-gen-user-guide&ft:locale=en-US))
+
+Vivado Design Suite User Guide: System-Level Design Entry ([UG895](https://docs.amd.com/access/sources/dita/map?isLatest=true&url=ug895-vivado-system-level-design-entry&ft:locale=en-US))
+
+Embedded Design Development Using Vitis ([UG1701](https://docs.amd.com/access/sources/dita/map?isLatest=true&url=ug1701-vitis-accelerated-embedded&ft:locale=en-US))
+
+Vitis Reference Guide ([UG1702](https://docs.amd.com/access/sources/dita/map?isLatest=true&url=ug1702-vitis-accelerated-reference&ft:locale=en-US))
+
+I plan to source the main board and breakout boards myself. 
+
+# Open Source Projects Used
+I do not intend to use any open-source projects.
+
+# Previously Discussed Content
+I intend to use pieces of aesdsocket to build a daemon that updates the LED count. This will interface with a char driver, which may use pieces of aesdchar, to write to the GPIO.
+
+# New Content
+The primary new content covered is the device tree implementation, using an overlay and xmutil utility to load programmable logic at runtime. This also includes the interface between the core running Linux and the programmable logic. Bootloaders will also likely be relevant.
+
+# Shared Material
+No material generated for this project is taken from other coursework or previous projects.
+
+# Source Code Organization
+The PetaLinux Repository will be hosted within [this repository.](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU)
+
+Clock Daemon and Char Driver code will be hosted [here.](https://github.com/DonavonFaceyCU/final-project-assignment-KV260_SevenSegmentDisplay)
+
+# Group Overview
+All work is completed by Donavon Facey
+
+# Schedule Page
+The project schedule can be found here: [Project Schedule](https://github.com/users/DonavonFaceyCU/projects/1/views/1?query=sort%3Aupdated-desc+is%3Aopen&groupedBy%5BcolumnId%5D=233659450)
