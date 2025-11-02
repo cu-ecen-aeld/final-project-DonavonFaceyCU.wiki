@@ -20,7 +20,9 @@ The chosen hardware platform is a [Xilinx KV260 Development Kit](https://www.amd
 1. [LED breakout board](https://digilent.com/shop/pmod-8ld-eight-high-brightness-leds/?srsltid=AfmBOopAwz98I-uyXVPhj6y_KwAvRTl-KikybocI9d_qKVBFjzmEicA0)
 2. [Seven Segment Breakout Board](https://1bitsquared.com/products/pmod-7-segment-display?srsltid=AfmBOoo9EIr0gGeRbUyn3gphhUtETOYhBoO8t_TR0ez43wvleBpc10dW)
 
-Relevant Documentation is listed below:
+This [Xilinx wiki page](https://xilinx.github.io/kria-apps-docs/kv260/2021.1/build/html/docs/build_petalinux.html) walks through the PetaLinux build process on the KV260, which will be used as a starting point:
+
+Other Relevant Documentation is listed below:
 
 [Kria SOM GitHub.io documentation](https://xilinx.github.io/kria-apps-docs)
 
