@@ -3,7 +3,7 @@ The goal of this project is to demonstrate the end-to-end workflow required to i
 
 The diagram below shows the entire chain of software/hardware interaction to be integrated:
 
-![FinalProjectDiagram](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU/blob/master/ECEN5713_FinalProject_Diagram.png)
+![FinalProjectDiagram](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU/blob/main/ECEN5713_FinalProject_Diagram.png)
 
 The project sprints will be based around burning down the areas of this diagram with the highest risk of preventing having something to demo. For Sprint 1, this includes the Linux running on hardware (in general), as well as getting set up with all the various tools. Sprint 2 will focus on proving the link from Programmable Logic to Hardware and developing the link from Linux to Programmable Logic. Sprint 3 will involve buttoning up implementation details (PL to translate from clock counts to digit segments), as well as leaving some room for things to go wrong.
 
@@ -53,6 +53,7 @@ The primary new content covered is the device tree implementation, using an over
 
 # Shared Material
 No material generated for this project is taken from other coursework or previous projects.
+As a note, the Verilog code created will be novel. While it may be similar to content in ECEN5863, the interface needed is different from other seven segment decoders created in that class, and as such, will be pretty much completely new.
 
 # Source Code Organization
 The PetaLinux Repository will be hosted within [this repository.](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU)
