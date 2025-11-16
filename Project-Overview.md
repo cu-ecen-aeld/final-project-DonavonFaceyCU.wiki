@@ -45,6 +45,8 @@ I plan to source the main board and breakout boards myself.
 # Open Source Projects Used
 I do not intend to use any open-source projects.
 
+EDIT SPRINT2: I plan to use libgpiod as the kernel module interacting with the hardware device: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/
+
 # Previously Discussed Content
 I intend to use pieces of aesdsocket to build a daemon that updates the LED count. This will interface with a char driver, which may use pieces of aesdchar, to write to the GPIO.
 
@@ -59,6 +61,8 @@ As a note, the Verilog code created will be novel. While it may be similar to co
 The PetaLinux Repository will be hosted within [this repository.](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU)
 
 Clock Daemon and Char Driver code will be hosted [here.](https://github.com/DonavonFaceyCU/final-project-assignment-KV260_SevenSegmentDisplay)
+
+EDIT SPRINT2: Custom GPIO char device is being replaced by existing libgpiod.
 
 # Group Overview
 All work is completed by Donavon Facey
