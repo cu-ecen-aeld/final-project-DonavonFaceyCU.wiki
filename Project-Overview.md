@@ -6,8 +6,11 @@ The diagram below shows the entire chain of software/hardware interaction to be 
 ![FinalProjectDiagram](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU/blob/main/ECEN5713_FinalProject_Diagram.png)
 
 The project sprints will be based around burning down the areas of this diagram with the highest risk of preventing having something to demo. 
+
 Sprint 1, this includes the Linux running on hardware (in general), as well as getting set up with all the various tools. 
+
 Sprint 2 will focus on proving the link from Programmable Logic to Hardware and developing the link from Linux to Programmable Logic. 
+
 Sprint 3 will involve buttoning up implementation details (PL to translate from clock counts to digit segments), as well as leaving some room for things to go wrong.
 
 # Target Build System
