@@ -7,11 +7,11 @@ The diagram below shows the entire chain of software/hardware interaction to be 
 
 The project sprints will be based around burning down the areas of this diagram with the highest risk of preventing having something to demo. 
 
-Sprint 1, this includes the Linux running on hardware (in general), as well as getting set up with all the various tools. 
+Sprint 1 included getting Linux running on hardware (in general), connecting the GPIO to Programmable Logic, as well as getting set up with all the various tools. 
 
-Sprint 2 will focus on proving the link from Programmable Logic to Hardware and developing the link from Linux to Programmable Logic. 
+Sprint 2 will focus on connecting the programmable logic to Linux via internal IO connections. This utilizes the libgpiod library. It also includes support for 7-segment displays in PL.
 
-Sprint 3 will involve buttoning up implementation details (PL to translate from clock counts to digit segments), as well as leaving some room for things to go wrong.
+Sprint 3 will involve writing a basic utility to write to the internal IOs as needed by the PL. This will leverage pieces of aesdsocket.
 
 # Target Build System
 As a result of the hardware platform described below, I will be using PetaLinux, a Xilinx proprietary wrapper around Yocto. While it is technically possible to run raw Yocto, this is generally more burdensome and not the focus of the the project. This may be fruitful as future work for others.
@@ -54,7 +54,7 @@ I do not intend to use any open-source projects.
 EDIT SPRINT2: I plan to use libgpiod as the kernel module interacting with the hardware device: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/
 
 # Previously Discussed Content
-I intend to use pieces of aesdsocket to build a daemon that updates the LED count. This will interface with a char driver, which may use pieces of aesdchar, to write to the GPIO.
+I intend to use pieces of aesdsocket to build a daemon that updates the LED count.
 
 # New Content
 The primary new content covered is the device tree implementation, using an overlay and xmutil utility to load programmable logic at runtime. This also includes the interface between the core running Linux and the programmable logic. Bootloaders will also likely be relevant.
@@ -66,7 +66,7 @@ As a note, the Verilog code created will be novel. While it may be similar to co
 # Source Code Organization
 The PetaLinux Repository will be hosted within [this repository.](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU)
 
-Clock Daemon and Char Driver code will be hosted [here.](https://github.com/DonavonFaceyCU/final-project-assignment-KV260_SevenSegmentDisplay)
+Clock Daemon and Char Driver code will be hosted [here.](https://github.com/cu-ecen-aeld/final-project-DonavonFaceyCU/tree/main/PetaLinux/uptimeclock/project-spec/meta-user/recipes-apps/uptimeclock)
 
 EDIT SPRINT2: Custom GPIO char device is being replaced by existing libgpiod.
 
