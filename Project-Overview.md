@@ -49,15 +49,13 @@ Vitis Reference Guide ([UG1702](https://docs.amd.com/access/sources/dita/map?isL
 I plan to source the main board and breakout boards myself. 
 
 # Open Source Projects Used
-I do not intend to use any open-source projects.
-
-EDIT SPRINT2: I plan to use libgpiod as the kernel module interacting with the hardware device: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/
+I am using libgpiod to control the GPIOs between the PL and Linux: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/
 
 # Previously Discussed Content
 I intend to use pieces of aesdsocket to build a daemon that updates the LED count.
 
 # New Content
-The primary new content covered is the device tree implementation, using an overlay and xmutil utility to load programmable logic at runtime. This also includes the interface between the core running Linux and the programmable logic. Bootloaders will also likely be relevant.
+New content includes the interface between the core running Linux and the programmable logic. Significant effort with u-boot and vendor specific bootloaders will also likely be relevant.
 
 # Shared Material
 No material generated for this project is taken from other coursework or previous projects.
