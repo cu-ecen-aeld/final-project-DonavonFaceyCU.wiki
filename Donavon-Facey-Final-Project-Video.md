@@ -3,7 +3,7 @@
 This page provide's an overview of Donavon Facey's contribution to the AESD Final Project Programmable Logic Seven Segment Display.
 
 # Video Outline
-See <TODO: insert link to video>
+See [Here](https://youtu.be/mRNmJ0TTZgA).
 
 The video demonstrates:
 * Booting of Hardware Platform and init script of uptimeclock executable starting.
